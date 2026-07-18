@@ -241,8 +241,8 @@ def main():
         parser.print_help()
         return
 
-    if len(run_ids) < 2:
-        print("Need at least 2 runs to compare.")
+    if not run_ids:
+        print("No runs specified.")
         return
 
     # Build series data
@@ -254,8 +254,8 @@ def main():
         else:
             print(f"No benchmark data found for run {rid}")
 
-    if len(series_list) < 2:
-        print("Need at least 2 series with data to compare.")
+    if not series_list:
+        print("No series with data found.")
         return
 
     # Generate charts
