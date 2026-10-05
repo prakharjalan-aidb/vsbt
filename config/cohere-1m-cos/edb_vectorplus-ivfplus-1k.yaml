@@ -1,4 +1,4 @@
-edb_vectorplus-ivfplus-cohere-1m-1k:
+thonedb_vectorplus-ivfplus-cohere-1m-1k:
   indexType: ivfplus
   dataset: cohere-1m-cos
   datasetType: parquet
