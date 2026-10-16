@@ -1,0 +1,34 @@
+# Run from the repository root with benchmark_report.py --manifest this-file.
+# Each Milvus index uses a separate collection; allow RAM for all loaded collections.
+title: pgvector, EDB VectorPlus, and Milvus — Cohere 1M/2M, OpenAI 5M, LAION 20M
+db_url: postgresql://postgres@localhost:5432/postgres
+milvus_url: http://localhost:19530
+datasets:
+  cohere-1m-cos:
+    configs:
+    - config/cohere-1m-cos/pgvector-ivfflat-1k.yaml
+    - config/cohere-1m-cos/pgvector-m32-256.yaml
+    - config/cohere-1m-cos/edb_vectorplus-ivfplus-1k.yaml
+    - config/cohere-1m-cos/milvus-ivfflat-1k.yaml
+    - config/cohere-1m-cos/milvus-m32-256.yaml
+  cohere-2m-cos:
+    configs:
+    - config/cohere-2m-cos/pgvector-ivfflat-1k.yaml
+    - config/cohere-2m-cos/pgvector-m32-256.yaml
+    - config/cohere-2m-cos/edb_vectorplus-ivfplus-1414.yaml
+    - config/cohere-2m-cos/milvus-ivfflat-1414.yaml
+    - config/cohere-2m-cos/milvus-m32-256.yaml
+  openai-5m-cos:
+    configs:
+    - config/openai-5m-cos/pgvector-ivfflat-2k.yaml
+    - config/openai-5m-cos/pgvector-m32-256.yaml
+    - config/openai-5m-cos/edb_vectorplus-ivfplus-2236.yaml
+    - config/openai-5m-cos/milvus-ivfflat-2236.yaml
+    - config/openai-5m-cos/milvus-m32-256.yaml
+  laion-20m-test-ip:
+    configs:
+    - config/laion-20m-test-ip/pgvector-ivfflat-9k.yaml
+    - config/laion-20m-test-ip/pgvector-m32-256.yaml
+    - config/laion-20m-test-ip/edb_vectorplus-ivfplus-4472.yaml
+    - config/laion-20m-test-ip/milvus-ivfflat-4472.yaml
+    - config/laion-20m-test-ip/milvus-m32-256.yaml

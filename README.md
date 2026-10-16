@@ -225,7 +225,28 @@ QPS, P50/P99 latency, insert/flush time, and index build time. Index size is
 reported as `N/A` because this API does not expose on-disk index bytes. Local
 servers use host system monitoring; specify `--devices` for disk monitoring.
 PostgreSQL statistics and the PostgreSQL memory simulation scripts do not apply
-to Milvus. Use `milvus_suite.py` directly.
+to Milvus. Use `milvus_suite.py` directly or the mixed report manifest below.
+
+To compare pgvector IVFFlat/HNSW, EDB VectorPlus IVFPlus, and Milvus
+IVF_FLAT/HNSW on Cohere 1M,
+Cohere 2M, OpenAI 5M, and LAION 20M, run from the repository root:
+
+```bash
+python benchmark_report.py --manifest report_manifest.pgvector-milvus.yaml \
+    --url postgresql://postgres@localhost:5432/postgres \
+    --milvus-url http://localhost:19530
+```
+
+The PostgreSQL server needs both the `vector` and `edb_vectorplus` extensions.
+The manifest also accepts `db_url` and `milvus_url` settings. The runner loads
+each PostgreSQL dataset table once and each Milvus collection separately;
+it only reuses data after a successful run. Use `--assume-loaded` when all
+tables and collections already exist, or `--skip-run` to rebuild the report
+from results. Reports are written to `results/report/REPORT.md` by default.
+The HNSW comparisons use `m: 32` and `efConstruction: 256` on both servers.
+LAION 20M's pgvector HNSW config requests `90GB` of build memory; adjust
+`maintenance_work_mem` and worker counts for the benchmark host. Milvus
+collections remain loaded after each run, so size server RAM accordingly.
 
 Run the offline adapter and report tests with:
 

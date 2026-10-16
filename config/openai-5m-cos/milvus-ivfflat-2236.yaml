@@ -1,0 +1,18 @@
+milvus-ivfflat-openai-5m-2236:
+  indexType: ivfflat
+  dataset: openai-5m-cos
+  datasetType: parquet
+  metric: cos
+  lists: 2236
+  top: 10
+  benchmarks:
+    '20':
+      probes: 20
+    '40':
+      probes: 40
+    '80':
+      probes: 80
+    '150':
+      probes: 150
+    '300':
+      probes: 300

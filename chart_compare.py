@@ -113,6 +113,10 @@ def make_series_label(meta: dict) -> str:
     sb = meta.get("shared_buffers", "")
     cache = "cache" if meta.get("fs_cache", "True") == "True" else "no-cache"
 
+    if suite == "milvus":
+        if meta.get("m") not in ("N/A", "", None):
+            return f"Milvus HNSW m={meta['m']} ef_c={meta.get('ef_construction', '?')}"
+        return f"Milvus IVF_FLAT lists={meta.get('lists', '?')}"
     if suite == "pgvector":
         m = meta.get("m", "?")
         efc = meta.get("ef_construction", "?")

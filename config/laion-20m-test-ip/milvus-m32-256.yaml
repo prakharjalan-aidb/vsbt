@@ -1,0 +1,29 @@
+milvus-hnsw-laion-20m-m32-256:
+  indexType: hnsw
+  dataset: laion-20m-test-ip
+  datasetType: hdf5
+  metric: dot
+  m: 32
+  efConstruction: 256
+  top: 10
+  benchmarks:
+    '10':
+      efSearch: 10
+    '15':
+      efSearch: 15
+    '20':
+      efSearch: 20
+    '30':
+      efSearch: 30
+    '45':
+      efSearch: 45
+    '70':
+      efSearch: 70
+    '110':
+      efSearch: 110
+    '200':
+      efSearch: 200
+    '400':
+      efSearch: 400
+    '800':
+      efSearch: 800
